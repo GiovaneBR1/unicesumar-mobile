@@ -95,7 +95,7 @@ class TelaPrincipalMovieApp extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: <Widget>[
             const Padding(
-              padding: EdgeInsets.fromLTRB(16, 16, 16, 8),
+              padding: EdgeInsets.fromLTRB(16, 16, 16, 16),
               child: Text(
                 'Temas',
                 style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
