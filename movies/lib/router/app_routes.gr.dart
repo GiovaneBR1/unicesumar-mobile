@@ -11,7 +11,6 @@ part of 'app_routes.dart';
 
 abstract class _$AppRouter extends RootStackRouter {
   // ignore: unused_element
-  _$AppRouter({super.navigatorKey});
 
   @override
   final Map<String, PageFactory> pagesMap = {
@@ -50,6 +49,12 @@ abstract class _$AppRouter extends RootStackRouter {
           args.movieId,
           key: args.key,
         ),
+      );
+    },
+    PopularRoute.name: (routeData) {
+      return AutoRoutePage<dynamic>(
+        routeData: routeData,
+        child: const PopularScreen(),
       );
     },
     VideoPageRoute.name: (routeData) {
@@ -158,6 +163,20 @@ class MovieDetailRouteArgs {
   String toString() {
     return 'MovieDetailRouteArgs{movieId: $movieId, key: $key}';
   }
+}
+
+/// generated route for
+/// [PopularScreen]
+class PopularRoute extends PageRouteInfo<void> {
+  const PopularRoute({List<PageRouteInfo>? children})
+      : super(
+          PopularRoute.name,
+          initialChildren: children,
+        );
+
+  static const String name = 'PopularRoute';
+
+  static const PageInfo<void> page = PageInfo<void>(name);
 }
 
 /// generated route for

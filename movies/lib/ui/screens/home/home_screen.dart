@@ -29,7 +29,18 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
   Widget build(BuildContext context) {
     final movieViewModelAsync = ref.watch(movieViewModelProvider);
     return movieViewModelAsync.when(
-      error: (e, st) => Text(e.toString()),
+      error: (e, st) => Center(
+        child: ElevatedButton.icon(
+          icon: const Icon(Icons.refresh),
+          label: const Text('Ops, deu erro! Tentar novamente'),
+          onPressed: () {
+            setState(() {
+              movieFuture = null;
+            });
+            ref.invalidate(movieViewModelProvider);
+          },
+        ),
+      ),
       loading: () => const NotReady(),
       data: (viewModel) {
         movieViewModel = viewModel;
@@ -74,7 +85,9 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                   ),
                   TitleRow(
                     text: 'Popular',
-                    onMoreClicked: () {},
+                    onMoreClicked: () {
+                      context.pushRoute(const PopularRoute());
+                    },
                   ),
                   HorizontalMovies(
                     movies: movieViewModel.popularMovies,

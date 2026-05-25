@@ -8,6 +8,7 @@ import 'package:movies/ui/screens/genres/genre_screen.dart';
 import 'package:movies/ui/screens/home/home_screen.dart';
 import 'package:movies/ui/screens/movie_detail/movie_detail.dart';
 import 'package:movies/ui/screens/videos/video_page.dart';
+import 'package:movies/ui/screens/home/popular_screen.dart';
 
 part 'app_routes.gr.dart';
 
@@ -18,7 +19,7 @@ class AppRouter extends _$AppRouter {
         AutoRoute(path: '/', initial: true, page: MainRoute.page, children: [
           AutoRoute(path: 'home', page: HomeRoute.page),
           AutoRoute(path: 'Genre', page: GenreRoute.page),
-          AutoRoute(path: 'favorites', page: FavoriteRoute.page),
+          AutoRoute(path: 'favorites', page: FavoriteRoute.page), 
         ]),
         CustomRoute(
           path: '/details/:movieId',
@@ -33,5 +34,8 @@ class AppRouter extends _$AppRouter {
           transitionsBuilder: TransitionsBuilders.slideRight,
           durationInMilliseconds: 500,
         ),
+
+        AutoRoute(path: '/popular', page: PopularRoute.page),
       ];
 }
+

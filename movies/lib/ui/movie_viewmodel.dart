@@ -9,6 +9,9 @@ import 'package:movies/data/models/movie_videos.dart';
 import 'package:movies/network/movie_api_service.dart';
 
 class MovieViewModel {
+    
+  int currentPopularPage = 1;
+  bool isLoadingMore = false;
   final MovieAPIService movieAPIService;
   List<Genre>? movieGenres;
   Stream<List<Favorite>>? favoriteStream;
@@ -17,8 +20,51 @@ class MovieViewModel {
   List<MovieResults> topRatedMovies = [];
   List<MovieResults> popularMovies = [];
   List<MovieResults> nowPlayingMovies = [];
+  
 
   MovieViewModel({required this.movieAPIService});
+
+Future<void> loadMorePopular() async {
+    if (isLoadingMore) return;
+    
+    isLoadingMore = true;
+
+    try {
+      currentPopularPage++;
+      final response = await movieAPIService.getPopular(currentPopularPage);
+      
+      if (response.statusCode == 200) {
+        var movieResponse = MovieResponse.fromJson(response.data);
+        
+        popularMovies = [...popularMovies, ...movieResponse.results];
+      }
+    } catch (e) {
+      currentPopularPage--; 
+    } finally {
+      isLoadingMore = false;
+    }
+  
+    if (isLoadingMore) return;
+    
+    isLoadingMore = true;
+
+    try {
+      currentPopularPage++;
+      final response = await movieAPIService.getPopular(currentPopularPage);
+      
+      if (response.statusCode == 200) {
+        var movieResponse = MovieResponse.fromJson(response.data);
+        popularMovies.addAll(movieResponse.results);
+      }
+    } catch (e) {
+      // Se a rede falhar, desfazemos a contagem da página para tentar de novo no próximo scroll
+      currentPopularPage--; 
+    } finally {
+      // O 'finally' é mágico: ele GARANTE que o loading seja desligado, quer dê sucesso ou erro!
+      isLoadingMore = false;
+    }
+  }
+  
 
   Future setup() async {
     await Future.wait([setupConfiguration(), setupGenres()]);
